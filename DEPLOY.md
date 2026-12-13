@@ -102,7 +102,7 @@
 3. **本机起服务**【不扣费】
    ```powershell
    cd C:\Users\Administrator\Desktop\agent-sandbox
-   $env:AS_ADMIN_TOKEN='star-admin-2026'
+   $env:AS_ADMIN_TOKEN='<你的口令>'
    $env:AS_TRUST_LOCAL='0'      # 穿透时必须关！否则外网请求会被当成 127.0.0.1，限流失效
    $env:AS_DAILY_CAP='3000'
    python server.py
@@ -165,11 +165,11 @@
 ```powershell
 # 看当前状态（mode / 今日用量 / 已封 IP 数）
 Invoke-RestMethod 'http://127.0.0.1:8787/health'
-Invoke-RestMethod 'http://127.0.0.1:8787/admin/guard' -Headers @{'X-Admin-Token'='star-admin-2026'}
+Invoke-RestMethod 'http://127.0.0.1:8787/admin/guard' -Headers @{'X-Admin-Token'='<你的口令>'}
 
 # 手动开闸/关闸：normal 强制放行、readonly 强制只读、closed 强制停服、auto 回到按比例
 Invoke-RestMethod -Method Post 'http://127.0.0.1:8787/admin/guard' `
-  -Headers @{'X-Admin-Token'='star-admin-2026'} `
+  -Headers @{'X-Admin-Token'='<你的口令>'} `
   -ContentType 'application/json' -Body '{"mode":"closed"}'
 ```
 
