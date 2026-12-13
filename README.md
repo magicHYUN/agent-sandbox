@@ -7,7 +7,7 @@
 ## 快速开始
 
 ```powershell
-cd C:\Users\Administrator\Desktop\agent-sandbox
+cd agent-sandbox                 # 克隆下来的目录
 python server.py                 # 默认 http://127.0.0.1:8787
 ```
 
@@ -104,10 +104,10 @@ agent-sandbox/
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8787/health                      # 看 guard 快照
-Invoke-RestMethod http://127.0.0.1:8787/admin/guard -Headers @{'X-Admin-Token'='star-admin-2026'}
+Invoke-RestMethod http://127.0.0.1:8787/admin/guard -Headers @{'X-Admin-Token'='<你的口令>'}
 # 手动闸：normal 强制放行 / readonly / closed / auto
 Invoke-RestMethod -Method Post http://127.0.0.1:8787/admin/guard `
-  -Headers @{'X-Admin-Token'='star-admin-2026'} -ContentType 'application/json' -Body '{"mode":"closed"}'
+  -Headers @{'X-Admin-Token'='<你的口令>'} -ContentType 'application/json' -Body '{"mode":"closed"}'
 ```
 
 `AS_TRUST_LOCAL=1` 只在本机自测时开（`start.bat` 已带）：豁免 IP 封禁与每日注册名额。
